@@ -18,8 +18,8 @@
 # Device identity: kept unchanged for the commissioned AEC Radio.
 
 substitutions:
-  name: raspiaudio-radio
-  friendly_name: Raspiaudio Radio
+  name: radio-spin-1
+  friendly_name: Radio
 
 # Separate build directory; the accepted AEC-only configuration is unchanged.
 
@@ -122,6 +122,9 @@ external_components:
       - esp_aec
 
 api:
+  port: !secret api_port
+  encryption:
+    key: ${api_encryption_key}
   reboot_timeout: 0s
 
 logger:
@@ -132,6 +135,10 @@ logger:
 # First Wi-Fi setup: Improv BLE, Improv Serial or fallback access point.
 
 wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  domain: !secret wifi_domain
+
   ap:
     ssid: Raspiaudio-radio-full
     password: '12345678'
@@ -140,14 +147,8 @@ http_request:
 
 ota:
   - platform: esphome
-    id: ota_esphome
-  - platform: http_request
-    id: ota_http_request      
-update:
-  - platform: http_request
-    id: update_http_request
-    name: Firmware
-    source: https://raw.githubusercontent.com/RASPIAUDIO/esphomeRadio/main/manifest_update.json   
+    id: ota_esphome    
+    password: ${ota_password}
     
 captive_portal:
 
