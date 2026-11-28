@@ -124,7 +124,7 @@ external_components:
 api:
   port: !secret api_port
   encryption:
-    key: ${radio_1_api_encryption_key}
+    key: !secret radio_1_api_encryption_key
   reboot_timeout: 0s
 
 logger:
@@ -148,7 +148,7 @@ http_request:
 ota:
   - platform: esphome
     id: ota_esphome    
-    password: ${radio_1_ota_password}
+    password: !secret radio_1_ota_password
     
 captive_portal:
 
